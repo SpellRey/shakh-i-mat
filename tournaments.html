@@ -48,7 +48,9 @@
   <!-- defer: скрипти виконуються після побудови DOM і не блокують рендеринг -->
   <script src="js/menu.js" defer></script>
   <script src="js/theme.js" defer></script>
+  <script src="js/schedule.js" defer></script>
   <script src="js/pages.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <!-- Вебаналітика Vercel: скрипт підключається лише на домені *.vercel.app (на Netlify, GitHub Pages і локально його немає) -->
   <script src="js/analytics.js" defer></script>
 </head>
@@ -95,33 +97,35 @@
     <h1 class="font-heading text-[2rem] font-bold leading-tight tracking-tight md:text-[2.75rem]">Турніри</h1>
     <p class="mt-3 max-w-[65ch] text-lg text-muted">Знайди майбутній турнір, ознайомся з правилами та зареєструйся на гру місяця.</p>
 
-    <!-- Турнір місяця -->
-    <section class="group relative mt-10 overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-card backdrop-blur-md sm:p-8 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-neon-pink motion-reduce:transition-none motion-reduce:hover:translate-y-0" aria-labelledby="featured-title">
+    <!-- Турнір місяця: js/pages.js підставляє найближчий турнір з відкритою реєстрацією (поля data-featured) -->
+    <section id="featured" class="group relative mt-10 overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-card backdrop-blur-md sm:p-8 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-neon-pink motion-reduce:transition-none motion-reduce:hover:translate-y-0" aria-labelledby="featured-title">
       <p class="text-sm font-semibold uppercase tracking-wider text-secondary">Турнір місяця</p>
-      <h2 id="featured-title" class="mt-3 font-heading text-[2rem] font-bold leading-tight tracking-tight md:text-[2.75rem]"><a href="tournament.html?id=chess-cup" class="transition hover:text-primary">Чемпіонат гуртожитків: Шахи</a></h2>
-      <p class="mt-3 max-w-[70ch] text-muted">Відкритий турнір для студентів гуртожитків. Гра проходить у форматі офлайн-матчів, фінал — у головному залі.</p>
+      <h2 id="featured-title" class="mt-3 font-heading text-[2rem] font-bold leading-tight tracking-tight md:text-[2.75rem]"><a href="tournament.html?id=chess-cup" class="transition hover:text-primary" data-featured="title">Чемпіонат гуртожитків: Шахи</a></h2>
+      <p class="mt-3 max-w-[70ch] text-muted" data-featured="desc">Відкритий турнір для студентів гуртожитків. Гра проходить у форматі офлайн-матчів, фінал — у головному залі.</p>
       <div class="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="flex flex-wrap gap-x-12 gap-y-4">
-          <p class="flex flex-col"><span class="text-sm text-muted">Дата</span><time class="text-2xl font-semibold text-secondary" datetime="2026-11-12">12.11.2026</time></p>
-          <p class="flex flex-col"><span class="text-sm text-muted">Призовий фонд</span><span class="text-2xl font-bold">5 000 ₴</span></p>
-          <p class="flex flex-col"><span class="text-sm text-muted">Вільних місць</span><span class="text-2xl font-bold">6 / 16</span></p>
+          <p class="flex flex-col"><span class="text-sm text-muted">Дата</span><time class="text-2xl font-semibold text-secondary" datetime="2026-12-12T18:00" data-featured="date">12.12.2026</time><span class="countdown" data-featured="countdown"></span></p>
+          <p class="flex flex-col"><span class="text-sm text-muted">Призовий фонд</span><span class="text-2xl font-bold" data-featured="prize">5 000 ₴</span></p>
+          <p class="flex flex-col"><span class="text-sm text-muted">Вільних місць</span><span class="text-2xl font-bold" data-featured="seats">6 / 16</span></p>
         </div>
-        <a class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-primary bg-primary-strong px-6 py-4 text-lg sm:px-10 sm:text-xl font-semibold text-white shadow-glow transition duration-200 hover:bg-primary hover:shadow-glow-lg active:translate-y-px motion-reduce:transition-none" href="tournament-register.html?id=chess-cup">Реєстрація</a>
+        <a class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-primary bg-primary-strong px-6 py-4 text-lg sm:px-10 sm:text-xl font-semibold text-white shadow-glow transition duration-200 hover:bg-primary hover:shadow-glow-lg active:translate-y-px motion-reduce:transition-none" href="tournament-register.html?id=chess-cup" data-featured="action">Реєстрація</a>
       </div>
     </section>
 
     <!-- Вкладки: WAI-ARIA Tabs, перемикання клацанням або стрілками -->
     <div class="mt-14 flex gap-6 border-b border-line" role="tablist" aria-label="Турніри">
-      <button id="tab-upcoming" type="button" role="tab" aria-selected="true" aria-controls="panel-upcoming" class="-mb-px border-b-2 border-transparent pb-3 font-heading text-2xl font-bold text-muted transition hover:text-ink aria-selected:border-secondary aria-selected:text-secondary">Майбутні турніри</button>
-      <button id="tab-past" type="button" role="tab" aria-selected="false" aria-controls="panel-past" tabindex="-1" class="-mb-px border-b-2 border-transparent pb-3 font-heading text-2xl font-bold text-muted transition hover:text-ink aria-selected:border-secondary aria-selected:text-secondary">Минулі результати</button>
+      <button id="tab-upcoming" type="button" role="tab" aria-selected="true" aria-controls="panel-upcoming" class="-mb-px border-b-2 border-transparent pb-3 font-heading text-2xl font-bold text-muted transition hover:text-ink aria-selected:border-secondary aria-selected:text-secondary">Майбутні турніри <span class="tab-count" data-field="upcomingCount">4</span></button>
+      <button id="tab-past" type="button" role="tab" aria-selected="false" aria-controls="panel-past" tabindex="-1" class="-mb-px border-b-2 border-transparent pb-3 font-heading text-2xl font-bold text-muted transition hover:text-ink aria-selected:border-secondary aria-selected:text-secondary">Минулі результати <span class="tab-count" data-field="pastCount">3</span></button>
     </div>
+    <!-- Статичні списки — запасний варіант без JS. js/pages.js будує їх з data.json за датою:
+         завершений турнір сам переходить у «Минулі результати», а за добу до початку реєстрація закривається -->
     <div id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming" class="mt-8">
-      <ul class="flex flex-col gap-6">
+      <ul id="upcoming-list" class="flex flex-col gap-6">
             <li>
               <article class="group relative flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 md:flex-row md:items-center md:gap-6 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-neon-pink motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <p class="flex flex-col gap-1 md:min-w-[150px]">
                 <span class="text-sm font-semibold text-muted">Дата</span>
-                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2026-11-12">12.11.2026</time>
+                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2026-12-12T18:00">12.12.2026</time>
               </p>
               <div class="flex flex-col gap-1 md:flex-1">
                 <span class="text-sm font-semibold text-muted">Гра · Шахи</span>
@@ -141,7 +145,7 @@
               <article class="group relative flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 md:flex-row md:items-center md:gap-6 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-neon-pink motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <p class="flex flex-col gap-1 md:min-w-[150px]">
                 <span class="text-sm font-semibold text-muted">Дата</span>
-                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2026-11-15">15.11.2026</time>
+                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2026-12-17T17:00">17.12.2026</time>
               </p>
               <div class="flex flex-col gap-1 md:flex-1">
                 <span class="text-sm font-semibold text-muted">Гра · Каркассон</span>
@@ -161,7 +165,7 @@
               <article class="group relative flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 md:flex-row md:items-center md:gap-6 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-neon-pink motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <p class="flex flex-col gap-1 md:min-w-[150px]">
                 <span class="text-sm font-semibold text-muted">Дата</span>
-                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2026-11-19">19.11.2026</time>
+                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2026-12-19T19:00">19.12.2026</time>
               </p>
               <div class="flex flex-col gap-1 md:flex-1">
                 <span class="text-sm font-semibold text-muted">Гра · Коднеймс</span>
@@ -181,7 +185,7 @@
               <article class="group relative flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 md:flex-row md:items-center md:gap-6 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-neon-pink motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <p class="flex flex-col gap-1 md:min-w-[150px]">
                 <span class="text-sm font-semibold text-muted">Дата</span>
-                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2026-11-22">22.11.2026</time>
+                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2027-02-13T16:00">13.02.2027</time>
               </p>
               <div class="flex flex-col gap-1 md:flex-1">
                 <span class="text-sm font-semibold text-muted">Гра · Пандемія</span>
@@ -200,17 +204,17 @@
       </ul>
     </div>
     <div id="panel-past" role="tabpanel" aria-labelledby="tab-past" class="mt-8" hidden>
-      <ul class="flex flex-col gap-6">
+      <ul id="past-list" class="flex flex-col gap-6">
             <li class="group flex flex-col gap-2 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between transition duration-300 hover:-translate-y-1 hover:border-warning/60 hover:shadow-neon-gold motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <div><p class="text-sm font-semibold text-muted">25.10.2026 · 12 учасників, 9 турів</p><h3 class="font-heading text-[1.5rem] font-bold">Бліц-турнір з шахів</h3></div>
+              <div><p class="text-sm font-semibold text-muted">21.11.2026 · 12 учасників, 9 турів</p><h3 class="font-heading text-[1.5rem] font-bold">Осінній бліц-турнір з шахів</h3></div>
               <p class="flex items-center gap-2 font-semibold"><i class="fa-solid fa-trophy text-warning transition group-hover:scale-125" aria-hidden="true"></i> Переможець: Дарина Кравченко</p>
             </li>
             <li class="group flex flex-col gap-2 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between transition duration-300 hover:-translate-y-1 hover:border-warning/60 hover:shadow-neon-gold motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <div><p class="text-sm font-semibold text-muted">18.10.2026 · 8 учасників</p><h3 class="font-heading text-[1.5rem] font-bold">Вечір Діксіта</h3></div>
+              <div><p class="text-sm font-semibold text-muted">08.11.2026 · 8 учасників, 3 партії</p><h3 class="font-heading text-[1.5rem] font-bold">Вечір Діксіта</h3></div>
               <p class="flex items-center gap-2 font-semibold"><i class="fa-solid fa-trophy text-warning transition group-hover:scale-125" aria-hidden="true"></i> Переможець: Анна Коваль</p>
             </li>
             <li class="group flex flex-col gap-2 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between transition duration-300 hover:-translate-y-1 hover:border-warning/60 hover:shadow-neon-gold motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <div><p class="text-sm font-semibold text-muted">11.10.2026 · 16 учасників, фінал на чотирьох</p><h3 class="font-heading text-[1.5rem] font-bold">Кубок Катану</h3></div>
+              <div><p class="text-sm font-semibold text-muted">24.10.2026 · 16 учасників, фінал на чотирьох</p><h3 class="font-heading text-[1.5rem] font-bold">Кубок Катану</h3></div>
               <p class="flex items-center gap-2 font-semibold"><i class="fa-solid fa-trophy text-warning transition group-hover:scale-125" aria-hidden="true"></i> Переможець: Максим Савченко</p>
             </li>
       </ul>

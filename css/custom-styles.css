@@ -233,6 +233,243 @@ html:not([data-theme="light"]) .hero-media--light {
   --fancybox-accent-color: rgb(0 229 255);
 }
 
+/* =============================================================
+   Доопрацювання після захисту самостійної роботи
+   ============================================================= */
+
+/* Атрибут hidden завжди ховає елемент — навіть якщо на ньому є клас flex / grid з Tailwind
+   (інакше утиліта display перекриває [hidden] з базових стилів, і прихований JS-ом блок лишався б видимим) */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Плавність: поява блоків під час прокрутки (js/motion.js) ----------
+   Клас reveal-ready ставить лише скрипт, тому без JS усе видно одразу.
+   Рухаються тільки opacity і transform — це не зсуває макет (CLS = 0). */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Плавні переходи між сторінками (View Transitions, Chrome/Edge/Safari) ----------
+   Сторінки змінюються м'яким перехрестям; шапка має своє ім'я, тому лишається на місці й не «блимає». */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  body > header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-old(root) {
+    animation: 0.22s ease both vt-fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 0.32s ease both vt-fade-in;
+  }
+  /* картки каталогу під час фільтрації та сортування (js/pages.js → smooth) */
+  ::view-transition-group(*) {
+    animation-duration: 0.38s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* ---------- Шапка: тінь після початку прокрутки ---------- */
+body > header {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+body > header.is-scrolled {
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.45);
+}
+html[data-theme="light"] body > header.is-scrolled {
+  box-shadow: 0 10px 30px -14px rgb(22 22 46 / 0.25);
+}
+
+/* ---------- Кнопка «Нагору» ---------- */
+.to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(var(--c-secondary) / 0.5);
+  border-radius: 9999px;
+  background: rgb(var(--c-night) / 0.85);
+  color: rgb(var(--c-secondary));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, box-shadow 0.2s ease;
+}
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.to-top:hover {
+  box-shadow: 0 0 18px rgb(var(--c-secondary) / 0.55);
+}
+
+/* ---------- Турніри: стан за датою (js/schedule.js) ---------- */
+.countdown {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(var(--c-muted));
+}
+.countdown:empty {
+  display: none;
+}
+.status-badge {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.status-badge--closed {
+  background: rgb(var(--c-warning) / 0.15);
+  color: rgb(var(--c-warning));
+}
+.status-badge--live {
+  background: rgb(var(--c-success) / 0.15);
+  color: rgb(var(--c-success));
+}
+/* неактивна «кнопка»: виглядає як кнопка, але не клікається (aria-disabled) */
+.btn-disabled {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px dashed var(--c-line);
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  color: rgb(var(--c-muted));
+  cursor: not-allowed;
+  user-select: none;
+}
+.btn-disabled--lg {
+  min-height: 52px;
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+}
+.status-note {
+  max-width: 70ch;
+  border: 1px solid rgb(var(--c-warning) / 0.4);
+  border-radius: 1rem;
+  background: rgb(var(--c-warning) / 0.1);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+.status-note--done {
+  border-color: var(--c-line);
+  background: var(--c-surface);
+}
+.tab-count {
+  margin-left: 0.25rem;
+  font-size: 1rem;
+  opacity: 0.7;
+}
+.empty-card {
+  border: 1px dashed var(--c-line);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: rgb(var(--c-muted));
+}
+@media (min-width: 640px) {
+  .secondary-action {
+    margin-left: 0.75rem;
+  }
+}
+
+/* ---------- Підтвердження оренди: зустріч з власником ---------- */
+.booking-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px dashed rgb(var(--c-secondary) / 0.6);
+  border-radius: 0.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: rgb(var(--c-muted));
+}
+.booking-code strong {
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: rgb(var(--c-secondary));
+}
+.meet-card {
+  border: 1px solid var(--c-line);
+  border-radius: 1.5rem;
+  background: rgb(var(--c-night) / 0.35);
+  padding: 1.5rem;
+}
+.contact-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 56px;
+  border: 1px solid var(--c-line);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.contact-tile i {
+  font-size: 1.375rem;
+  color: rgb(var(--c-secondary));
+}
+.contact-tile:hover {
+  border-color: rgb(var(--c-secondary) / 0.6);
+  box-shadow: 0 0 16px rgb(var(--c-secondary) / 0.25);
+  transform: translateY(-2px);
+}
+.meet-steps {
+  counter-reset: meet;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: rgb(var(--c-muted));
+}
+.meet-steps li {
+  counter-increment: meet;
+  display: flex;
+  gap: 0.75rem;
+}
+.meet-steps li::before {
+  content: counter(meet);
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: rgb(var(--c-secondary) / 0.15);
+  color: rgb(var(--c-secondary));
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
 /* ---------- Менше руху, якщо так налаштовано в системі ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -241,5 +478,10 @@ html:not([data-theme="light"]) .hero-media--light {
 
   html.theme-switching * {
     transition: none !important;
+  }
+
+  .to-top,
+  .contact-tile {
+    transition: none;
   }
 }

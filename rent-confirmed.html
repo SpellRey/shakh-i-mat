@@ -50,6 +50,7 @@
   <script src="js/menu.js" defer></script>
   <script src="js/theme.js" defer></script>
   <script src="js/pages.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <!-- Вебаналітика Vercel: скрипт підключається лише на домені *.vercel.app (на Netlify, GitHub Pages і локально його немає) -->
   <script src="js/analytics.js" defer></script>
 </head>
@@ -97,7 +98,8 @@
     <section class="mx-auto w-full max-w-2xl rounded-3xl border border-line bg-surface p-6 shadow-card backdrop-blur-md sm:p-8 text-center" aria-labelledby="status-title">
       <span class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-secondary text-3xl text-night shadow-neon-cyan-sm" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
       <h1 id="status-title" class="mt-6 font-heading text-[2rem] font-bold leading-tight tracking-tight md:text-[2.75rem]">Оренду підтверджено</h1>
-      <p class="mx-auto mt-3 max-w-[52ch] text-muted">Власник підтвердив запит. Ось усе, що потрібно знати про отримання гри.</p>
+      <p class="mx-auto mt-3 max-w-[52ch] text-muted">Власник підтвердив запит. Зв’яжись із ним, щоб домовитися про зустріч, і назви код бронювання, коли забиратимеш гру.</p>
+      <p class="booking-code mt-5">Код бронювання <strong data-field="code">ШМ-0000</strong></p>
         <ol class="mt-6 flex flex-wrap justify-center gap-2" aria-label="Етапи">
           <li class="rounded-full px-3 py-1 text-xs font-semibold bg-secondary text-night">1 · Запит надіслано</li>
           <li class="rounded-full px-3 py-1 text-xs font-semibold bg-secondary text-night">2 · Очікує підтвердження</li>
@@ -126,10 +128,56 @@
             <dd class="text-right font-semibold" data-field="period">1 день</dd>
           </div>
           <div class="flex justify-between gap-4 border-b border-line py-3">
+            <dt class="text-muted">Повернути до</dt>
+            <dd class="text-right font-semibold" data-field="returnBy">—</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-line py-3">
             <dt class="text-muted">Вартість</dt>
             <dd class="text-right font-semibold" data-field="total">50 ₴*</dd>
           </div>
+          <div id="renter-row" class="flex justify-between gap-4 border-b border-line py-3" hidden>
+            <dt class="text-muted">Твої контакти</dt>
+            <dd class="text-right font-semibold" data-field="renter">—</dd>
+          </div>
+          <div id="renter-note-row" class="flex justify-between gap-4 border-b border-line py-3" hidden>
+            <dt class="text-muted">Як тебе знайти</dt>
+            <dd class="text-right font-semibold" data-field="renterNote">—</dd>
+          </div>
         </dl>
+
+      <!-- Зустріч для передачі гри (доопрацювання після захисту): контакти власника, дзвінок, Telegram,
+           копіювання контактів і подія в календар (.ics) — js/pages.js → 'rent-confirmed' -->
+      <section class="meet-card mt-8 text-left" aria-labelledby="meet-title">
+        <h2 id="meet-title" class="text-2xl font-semibold">Зустріч для передачі гри</h2>
+        <div class="mt-5 flex items-center gap-4">
+          <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary-strong text-lg font-bold text-white" aria-hidden="true" data-field="ownerInitials">ОБ</span>
+          <div class="flex flex-col">
+            <strong class="text-lg" data-field="ownerName">Олександр Бондар</strong>
+            <span class="text-sm text-muted" data-field="ownerPlace">Гуртожиток №4, 5 поверх</span>
+            <span class="text-sm text-warning" data-field="ownerRating">★ 4.9</span>
+          </div>
+        </div>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a id="owner-phone" class="contact-tile" href="tel:+380500001421">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <span class="flex flex-col"><span class="text-xs text-muted">Подзвонити</span><span class="font-semibold" data-field="phone">+380 50 000 14 21</span></span>
+          </a>
+          <a id="owner-telegram" class="contact-tile" href="https://t.me/shm_bondar" target="_blank" rel="noopener">
+            <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+            <span class="flex flex-col"><span class="text-xs text-muted">Написати в Telegram</span><span class="font-semibold" data-field="telegram">@shm_bondar</span></span>
+          </a>
+        </div>
+        <h3 class="mt-6 font-semibold">Під час зустрічі</h3>
+        <ol class="meet-steps mt-3">
+          <li>Назви власнику код бронювання — так він знає, що віддає гру саме тобі.</li>
+          <li>Разом перевірте комплектність: фішки, картки, правила.</li>
+          <li>Оплати оренду (готівкою чи переказом) і домовтеся про повернення.</li>
+        </ol>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button id="copy-contacts" type="button" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-ink transition duration-200 hover:border-secondary hover:text-secondary hover:shadow-neon-cyan-sm active:translate-y-px motion-reduce:transition-none"><i class="fa-regular fa-copy" aria-hidden="true"></i> Скопіювати контакти</button>
+          <button id="add-calendar" type="button" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-ink transition duration-200 hover:border-secondary hover:text-secondary hover:shadow-neon-cyan-sm active:translate-y-px motion-reduce:transition-none"><i class="fa-regular fa-calendar-plus" aria-hidden="true"></i> Додати в календар</button>
+        </div>
+      </section>
       <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
         <a class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-primary bg-primary-strong px-7 py-3 text-lg font-semibold text-white shadow-glow transition duration-200 hover:bg-primary hover:shadow-glow-lg active:translate-y-px motion-reduce:transition-none" href="catalog.html">До каталогу</a>
         <a class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-ink transition duration-200 hover:border-secondary hover:text-secondary hover:shadow-neon-cyan-sm active:translate-y-px motion-reduce:transition-none" href="index.html">На головну</a>

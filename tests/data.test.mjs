@@ -39,6 +39,20 @@ test('турніри посилаються на наявні ігри, зайн
   }
 });
 
+test('власники ігор: телефон і Telegram для зустрічі з орендарем', () => {
+  for (const o of data.owners) {
+    assert.match(o.phone.replace(/\s/g, ''), /^\+380\d{9}$/, `${o.id}: телефон ${o.phone}`);
+    assert.match(o.telegram, /^@[A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9]$/, `${o.id}: Telegram ${o.telegram}`);
+  }
+});
+
+test('турніри: час у форматі ГГ:ХХ, тривалість 1–12 годин', () => {
+  for (const t of data.tournaments) {
+    assert.match(t.timeText, /^\d{2}:\d{2}$/, `${t.id}: час ${t.timeText}`);
+    assert.ok(t.hours >= 1 && t.hours <= 12, `${t.id}: тривалість ${t.hours}`);
+  }
+});
+
 test('улюблені ігри гравців є в каталозі', () => {
   for (const p of data.players) {
     for (const id of p.games) assert.ok(gameIds.has(id), `${p.id}: гра «${id}»`);

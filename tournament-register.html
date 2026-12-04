@@ -49,7 +49,9 @@
   <!-- defer: скрипти виконуються після побудови DOM і не блокують рендеринг -->
   <script src="js/menu.js" defer></script>
   <script src="js/theme.js" defer></script>
+  <script src="js/schedule.js" defer></script>
   <script src="js/pages.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <!-- Вебаналітика Vercel: скрипт підключається лише на домені *.vercel.app (на Netlify, GitHub Pages і локально його немає) -->
   <script src="js/analytics.js" defer></script>
 </head>
@@ -95,9 +97,16 @@
   <main id="main" class="mx-auto w-full max-w-container px-4 pb-20 pt-10 sm:px-8 md:pt-14">
     <a class="inline-flex items-center gap-2 text-sm font-semibold text-secondary transition hover:gap-3 hover:[text-shadow:0_0_12px_rgb(var(--c-secondary)/0.7)]" href="tournament.html?id=chess-cup" data-href="tournament.html?id={id}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Назад до турніру</a>
     <h1 class="mt-6 font-heading text-[2rem] font-bold leading-tight tracking-tight md:text-[2.75rem]">Підтвердження участі</h1>
-    <p class="mt-3 max-w-[65ch] text-lg text-muted" data-field="subtitle">Чемпіонат гуртожитків: Шахи · 12.11.2026 · Гуртожиток №5, головний зал</p>
+    <p class="mt-3 max-w-[65ch] text-lg text-muted" data-field="subtitle">Чемпіонат гуртожитків: Шахи · 12.12.2026 · Гуртожиток №5, головний зал</p>
 
-    <div class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <!-- Якщо реєстрацію закрито (менше доби до початку) або турнір завершився, js/pages.js ховає форму й показує цей блок -->
+    <section id="reg-closed" class="mt-10 rounded-3xl border border-line bg-surface p-6 shadow-card backdrop-blur-md sm:p-8" role="status" hidden>
+      <p class="flex items-center gap-3 text-2xl font-semibold"><i class="fa-solid fa-lock text-warning" aria-hidden="true"></i> Реєстрацію закрито</p>
+      <p id="reg-closed-text" class="mt-3 max-w-[60ch] text-muted"></p>
+      <a class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-primary bg-primary-strong px-7 py-3 text-lg font-semibold text-white shadow-glow transition duration-200 hover:bg-primary hover:shadow-glow-lg active:translate-y-px motion-reduce:transition-none mt-6" href="tournaments.html">Найближчі турніри</a>
+    </section>
+
+    <div id="register-area" class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <section class="rounded-3xl border border-line bg-surface p-6 shadow-card backdrop-blur-md sm:p-8 self-start" aria-labelledby="check-title">
         <h2 id="check-title" class="text-2xl font-semibold">Перевірка умов участі</h2>
         <ul class="mt-5 flex flex-col gap-4">

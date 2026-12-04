@@ -67,7 +67,9 @@
   <!-- defer: скрипти виконуються після побудови DOM і не блокують рендеринг -->
   <script src="js/menu.js" defer></script>
   <script src="js/theme.js" defer></script>
+  <script src="js/schedule.js" defer></script>
   <script src="js/pages.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <!-- Вебаналітика Vercel: скрипт підключається лише на домені *.vercel.app (на Netlify, GitHub Pages і локально його немає) -->
   <script src="js/analytics.js" defer></script>
 </head>
@@ -555,12 +557,14 @@
           <h2 id="tournaments-title" class="font-heading text-[1.625rem] font-bold leading-tight tracking-tight md:text-[2rem]">Найближчі турніри</h2>
           <a class="inline-flex items-center gap-2 text-sm font-semibold text-secondary transition hover:gap-3 hover:[text-shadow:0_0_12px_rgb(var(--c-secondary)/0.7)]" href="tournaments.html">Усі турніри <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <ul class="flex flex-col gap-6">
+        <!-- Статичний список — запасний варіант без JS; js/pages.js (home) замінює його найближчими турнірами з data.json,
+             тож завершені турніри тут не показуються -->
+        <ul id="home-tournaments" class="flex flex-col gap-6">
           <li>
             <article class="group relative flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 md:flex-row md:items-center md:gap-6 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-neon-pink motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <p class="flex flex-col gap-1 md:min-w-[150px]">
                 <span class="text-sm font-semibold text-muted">Дата</span>
-                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2026-11-12">12.11.2026</time>
+                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2026-12-12T18:00">12.12.2026</time>
               </p>
               <div class="flex flex-col gap-1 md:flex-1">
                 <span class="text-sm font-semibold text-muted">Гра · Шахи</span>
@@ -580,7 +584,7 @@
             <article class="group relative flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 md:flex-row md:items-center md:gap-6 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-neon-pink motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <p class="flex flex-col gap-1 md:min-w-[150px]">
                 <span class="text-sm font-semibold text-muted">Дата</span>
-                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2026-11-15">15.11.2026</time>
+                <time class="text-2xl font-semibold text-secondary transition group-hover:[text-shadow:0_0_14px_rgb(var(--c-secondary)/0.8)]" datetime="2026-12-17T17:00">17.12.2026</time>
               </p>
               <div class="flex flex-col gap-1 md:flex-1">
                 <span class="text-sm font-semibold text-muted">Гра · Каркассон</span>
